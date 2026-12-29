@@ -25,7 +25,7 @@
         "ext-mbstring": "*",
         "doctrine/dbal": "^4.6",
         "doctrine/orm": "^3.8",
-        "phil/ideas-bundle": "^0.3@dev",
+        "phil/ideas-bundle": "^0.4@dev",
         "phil/url": "^0.2@dev || ^0.3@dev",
         "psr/clock": "^1.0",
         "psr/event-dispatcher": "^1.0",
@@ -35,7 +35,7 @@
         "symfony/uid": "^8.2"
     },
     "require-dev": {
-        "phil/notifications-bundle": "^0.8@dev",
+        "phil/notifications-bundle": "^0.9@dev",
         "phil/privacy-bundle": "^0.6@dev || ^0.7@dev",
         "phil/ranking": "^0.1@dev",
         "phpunit/phpunit": "^13.4",
@@ -47,7 +47,7 @@
         "twig/twig": "^3.32.1"
     },
     "conflict": {
-        "phil/notifications-bundle": "<0.8",
+        "phil/notifications-bundle": "<0.9",
         "twig/twig": "<3.32.1"
     },
     "suggest": {
@@ -69,7 +69,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

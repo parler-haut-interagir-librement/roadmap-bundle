@@ -6,6 +6,35 @@ All notable changes to `phil/roadmap-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the keys to `utf8mb4_bin` and keeps every row. See [Upgrading from 0.1](doc/installation.md#upgrading-from-01).
+On PostgreSQL, there is nothing to run.
+
+### Security
+
+- On MySQL and MariaDB, the erasure of `ann` no longer takes the items and the links of `Ann` from her, and the board
+  `product` no longer shows the items of `Product`: these columns set no collation, so that they folded case and
+  accents. `BinaryKeysListener` gives them `utf8mb4_bin`, and an identifier that differs by final spaces only, which
+  this collation ignores, is told apart by its length.
+- Requires `phil/ideas-bundle` 0.4.0-alpha: earlier versions, where MySQL took the support of a member for another's,
+  are no longer accepted.
+- Refuses `phil/notifications-bundle` before 0.9.0-alpha, its latest security release, when installed; earlier
+  versions are no longer accepted.
+
+### Fixed
+
+- The pages have no inline style any more, which a strict content security policy refused: their look comes from
+  `public/roadmap.css`, which `assets:install` publishes.
+- The pages follow the dark theme of the reader, and a long address breaks instead of widening a page of 320 pixels.
+- The line breaks of a text are written as `<br>`, so they show in a layout of the application too.
+
+### Changed
+
+- The development requirements take `phil/notifications-bundle` 0.9, the minor version released with it, and no
+  earlier one.
+
 ## 0.1.0-alpha - 2026-12-26
 
 ### Added

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2507c4813727840e81b3ba72a1bffb7026b35938198e10c3dfb078e9af50454a -->
+<!-- phil-dev source-sha256=232dd52ff58a80f4dcf541a2d752acc56ee223ebea145ed00c798433577976fc -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,36 @@
 Tous les changements notables de `phil/roadmap-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne. Voir [Mise à niveau depuis
+0.1](doc/fr/installation.md#mise-à-niveau-depuis-01). Sur PostgreSQL, il n'y a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, l'effacement d'`ann` ne prend plus à `Ann` ses éléments et ses liens, et le tableau `product` ne
+  montre plus les éléments de `Product` : ces colonnes ne fixaient aucune collation, si bien qu'elles ignoraient la
+  casse et les accents. `BinaryKeysListener` leur donne `utf8mb4_bin`, et un identifiant qui ne diffère que par des
+  espaces finales, que cette collation ignore, se distingue par sa longueur.
+- Exige `phil/ideas-bundle` 0.4.0-alpha : les versions antérieures, où MySQL prenait l'appui d'un membre pour celui d'un
+  autre, ne sont plus acceptées.
+- Refuse `phil/notifications-bundle` avant la 0.9.0-alpha, sa dernière version de sécurité, quand il est installé ;
+  les versions antérieures ne sont plus acceptées.
+
+### Corrigé
+
+- Les pages n'ont plus de style écrit dans leur code, qu'une politique de sécurité du contenu stricte refusait : leur
+  apparence vient de `public/roadmap.css`, que `assets:install` publie.
+- Les pages suivent le thème sombre de la personne, et une longue adresse se coupe au lieu d'élargir une page de 320
+  pixels.
+- Les sauts de ligne d'un texte sont écrits en `<br>` : ils se voient aussi dans une mise en page de l'application.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.9, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
 
 ## 0.1.0-alpha - 2026-12-26
 
